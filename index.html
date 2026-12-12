@@ -230,81 +230,40 @@
                 </div>
             </div>
 
-            <!-- Banner dinámico de Tendencias Recientes Detectadas Automáticamente -->
-            <div id="liveTrendAlert" class="hidden glass-panel rounded-2xl p-4 border border-emerald-500/30 bg-emerald-950/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-start gap-3">
-                    <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-300 shrink-0 mt-0.5">
-                        <i data-lucide="radio" class="w-4 h-4"></i>
+            <!-- Boletín de Pulso Actual del Mercado (Sincronizado automáticamente en vivo) -->
+            <div id="liveTrendAlert" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border border-emerald-500/30 bg-emerald-950/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                        <i data-lucide="activity" class="w-4 h-4"></i> Pulso del Mercado Laboral en Tiempo Real (Argentina)
                     </div>
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Actualización Automática del Mercado Argentino</span>
-                        <p id="liveTrendSummary" class="text-xs sm:text-sm text-slate-200 mt-0.5"></p>
-                    </div>
+                    <p id="liveTrendSummary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
                 </div>
-                <span id="liveTrendTimestamp" class="text-[11px] text-slate-400 shrink-0"></span>
+                <span id="liveTrendTimestamp" class="text-[11px] text-emerald-300/80 shrink-0"></span>
             </div>
 
-            <!-- Gráfico Comparativo: Demanda vs Remuneración -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 glass-panel rounded-2xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                        <div>
-                            <h2 class="font-display text-xl font-bold text-white">Demanda vs. Remuneración</h2>
-                            <p class="text-sm text-slate-400">Alterná entre mercado local argentino y exportación remota en USD</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <!-- Toggle Mercado Local vs Exportación -->
-                            <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-700 text-xs">
-                                <button onclick="setCompensationMode('local')" id="comp-btn-local" class="px-2.5 py-1.5 rounded-lg font-medium bg-indigo-600 text-white transition">AR Local</button>
-                                <button onclick="setCompensationMode('export')" id="comp-btn-export" class="px-2.5 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">Export USD</button>
-                            </div>
-                            <select id="sectorFilter" onchange="updateMarketView()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500">
-                                <option value="all">Todos los Sectores</option>
-                                <option value="tech">Tecnología, IA y Datos</option>
-                                <option value="energy">Energía, Litio e Industria</option>
-                                <option value="business">Fintech, Negocios y Producto</option>
-                                <option value="health">Salud, Biotecnología y Bienestar</option>
-                            </select>
-                        </div>
+            <!-- Gráfico Interactivo: Demanda vs Compensación en Argentina y Exportación -->
+            <div class="glass-panel rounded-3xl p-6 border border-slate-800">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-display text-xl font-bold text-white">Demanda vs. Compensación (Argentina & Exportación)</h2>
+                        <p class="text-xs text-slate-400">Comparativa de remuneración anual de referencia (en miles de USD eq.) e índice de demanda</p>
                     </div>
-                    <div class="relative h-72 w-full">
-                        <canvas id="marketChart"></canvas>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Selector de Modalidad Salarial (Mejora UX) -->
+                        <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+                            <button onclick="setCompensationMode('local')" id="comp-btn-local" class="px-2.5 py-1 rounded-lg font-medium bg-indigo-600 text-white transition">AR Local</button>
+                            <button onclick="setCompensationMode('export')" id="comp-btn-export" class="px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition">Exportación USD</button>
+                        </div>
+                        <select id="sectorFilter" onchange="updateMarketView()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500">
+                            <option value="all">Todos los Sectores AR</option>
+                            <option value="tech">Tecnología, IA y Datos</option>
+                            <option value="energy">Energía, Minería y Litio</option>
+                            <option value="business">Fintech, Negocios y Producto</option>
+                        </select>
                     </div>
                 </div>
-
-                <!-- Pilares de Transformación -->
-                <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between space-y-4">
-                    <div>
-                        <h3 class="font-display text-lg font-bold text-white mb-1">¿Qué mueve el empleo hoy?</h3>
-                        <p class="text-xs text-slate-400 mb-4">Sinergia entre tendencias globales y realidad argentina</p>
-                        
-                        <div class="space-y-3.5">
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="flex items-center gap-2 text-indigo-400 font-semibold text-sm mb-1">
-                                    <i data-lucide="bot" class="w-4 h-4"></i> 1. Avance Tecnológico (IA)
-                                </div>
-                                <p class="text-xs text-slate-300 leading-relaxed">
-                                    La IA automatiza tareas administrativas y de código junior, disparando la búsqueda de perfiles capaces de integrar agentes, auditar datos y tomar decisiones complejas.
-                                </p>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="flex items-center gap-2 text-cyan-400 font-semibold text-sm mb-1">
-                                    <i data-lucide="globe" class="w-4 h-4"></i> 2. Mercado Bimodal en Argentina
-                                </div>
-                                <p class="text-xs text-slate-300 leading-relaxed">
-                                    El profesional argentino con inglés y habilidades digitales compite tanto en grandes corporaciones locales (energía, bancos, agro) como exportando servicios al mundo.
-                                </p>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                                <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-1">
-                                    <i data-lucide="users" class="w-4 h-4"></i> 3. Demanda de las Masas
-                                </div>
-                                <p class="text-xs text-slate-300 leading-relaxed">
-                                    Los usuarios exigen soluciones financieras inmediatas, salud preventiva/longevidad, experiencias personalizadas y productos sustentables.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="h-72 w-full">
+                    <canvas id="marketChart"></canvas>
                 </div>
             </div>
 
@@ -778,136 +737,41 @@
                 demandScore: 94,
                 description: 'Crea productos financieros digitales, billeteras virtuales y plataformas de e-commerce en el potente ecosistema tech argentino (unicornios y banca digital).',
                 psychProfile: {
-                    summary: 'Combinación de empatía con el usuario, visión de negocio, capacidad de negociación y resiliencia en mercados volátiles.',
-                    traits: ['Empatía con el usuario', 'Visión comercial', 'Liderazgo transversal', 'Agilidad ante cambios'],
-                    weights: { analitico: 72, empatia: 90, resiliencia: 88, creatividad: 85, rigor: 68, liderazgo: 95 }
+                    summary: 'Protege entidades financieras, infraestructura crítica y empresas exportadoras frente a ataques automatizados y fraudes digitales.',
+                    traits: ['Rigor y atención al detalle', 'Resiliencia ante incidentes', 'Pensamiento defensivo', 'Ética profesional'],
+                    weights: { analitico: 90, empatia: 45, resiliencia: 95, creatividad: 72, rigor: 96, liderazgo: 65 }
                 },
-                recommendedDegree: 'Lic. en Negocios Digitales (UdeSA/Di Tella) / Ing. Industrial',
-                topCerts: ['Product Management (Reforge)', 'CSPO / Agile Product Owner']
-            },
-            {
-                id: 'cyber-resilience',
-                title: 'Especialista en Ciberseguridad y Ciber-Resiliencia',
-                sector: 'tech',
-                sectorName: 'Tecnología y Seguridad',
-                salaryLocal: 60000,
-                salaryExport: 125000,
-                salaryRange: '$45k-$80k AR / $95k-$160k Export USD',
-                growth: '+91%',
-                demandScore: 95,
-                description: 'Protege entidades financieras, infraestructura crítica y empresas exportadoras frente a ataques automatizados y fraudes digitales.',
-                psychProfile: {
-                    summary: 'Nervios de acero, mentalidad investigativa preventiva y máxima estabilidad emocional durante incidentes críticos.',
-                    traits: ['Temple bajo presión extrema', 'Rigor investigativo', 'Ética y discreción', 'Pensamiento defensivo'],
-                    weights: { analitico: 86, empatia: 48, resiliencia: 98, creatividad: 65, rigor: 96, liderazgo: 78 }
-                },
-                recommendedDegree: 'Ing. en Sistemas (UTN/UBA) / Lic. en Ciberseguridad',
-                topCerts: ['CISSP (ISC)²', 'CEH / CISM (ISACA)']
-            },
-            {
-                id: 'cloud-devops',
-                title: 'Arquitecto Cloud, DevOps & Plataforma',
-                sector: 'tech',
-                sectorName: 'Infraestructura Cloud',
-                salaryLocal: 55000,
-                salaryExport: 115000,
-                salaryRange: '$40k-$72k AR / $85k-$140k Export USD',
-                growth: '+85%',
-                demandScore: 93,
-                description: 'Diseña la infraestructura en la nube de alta disponibilidad que sostiene aplicaciones masivas, fintechs y plataformas de IA.',
-                psychProfile: {
-                    summary: 'Pensamiento sistémico, automatización obsesiva y calma para resolver incidentes de infraestructura en tiempo real.',
-                    traits: ['Automatización y orden', 'Calma en incidentes', 'Rigor técnico', 'Eficiencia'],
-                    weights: { analitico: 90, empatia: 45, resiliencia: 90, creatividad: 65, rigor: 94, liderazgo: 62 }
-                },
-                recommendedDegree: 'Ing. en Sistemas (UTN) / Lic. en Sistemas (UBA/UNLP)',
-                topCerts: ['AWS Solutions Architect Professional', 'CKA (Kubernetes)']
-            },
-            {
-                id: 'mining-supply-chain',
-                title: 'Especialista en Litio, Minería y Supply Chain Global',
-                sector: 'energy',
-                sectorName: 'Minería y Logística AR',
-                salaryLocal: 62000,
-                salaryExport: 95000,
-                salaryRange: '$48k-$85k USD eq. (NOA / Cuyo / CABA)',
-                growth: '+89%',
-                demandScore: 91,
-                description: 'Gestiona cadenas de suministro críticas, exportación de minerales estratégicos (litio, cobre) y comercio exterior complejo.',
-                psychProfile: {
-                    summary: 'Alta capacidad de negociación, planificación logística, manejo de incertidumbre regulatoria y liderazgo intercultural.',
-                    traits: ['Negociación estratégica', 'Resiliencia logística', 'Visión global', 'Rigor normativo'],
-                    weights: { analitico: 78, empatia: 74, resiliencia: 90, creatividad: 66, rigor: 86, liderazgo: 88 }
-                },
-                recommendedDegree: 'Ing. Industrial / Lic. en Comercio Internacional / Geología (UNC/UNSJ/UBA)',
-                topCerts: ['CSCP (APICS Supply Chain)', 'PMP']
-            },
-            {
-                id: 'agrotech-biotech',
-                title: 'Especialista en AgroTech, Biotecnología y Bioinformática',
-                sector: 'health',
-                sectorName: 'Bio-Economía y Salud',
-                salaryLocal: 48000,
-                salaryExport: 95000,
-                salaryRange: '$38k-$68k AR / $75k-$130k Global USD',
-                growth: '+82%',
-                demandScore: 90,
-                description: 'Aplica ciencia de datos, edición genética y biotecnología al agro de precisión y la salud humana, sectores donde Argentina posee liderazgo científico regional.',
-                psychProfile: {
-                    summary: 'Rigor científico, paciencia para procesos de investigación y desarrollo, y capacidad de conectar laboratorio con mercado.',
-                    traits: ['Precisión metodológica', 'Paciencia estratégica', 'Curiosidad científica', 'Adaptabilidad'],
-                    weights: { analitico: 92, empatia: 70, resiliencia: 76, creatividad: 74, rigor: 95, liderazgo: 60 }
-                },
-                recommendedDegree: 'Biotecnología (UNQ/UBA/UNL) / Bioingeniería (ITBA/UNER)',
-                topCerts: ['Genomic Data Science', 'Regulatory Affairs (RAC)']
-            },
-            {
-                id: 'people-analytics-change',
-                title: 'Líder de Talento Tech, Cultura y Salud Organizacional',
-                sector: 'business',
-                sectorName: 'Negocios y Factor Humano',
-                salaryLocal: 42000,
-                salaryExport: 82000,
-                salaryRange: '$32k-$55k AR / $65k-$105k Export USD',
-                growth: '+70%',
-                demandScore: 86,
-                description: 'Gestiona la retención de talento crítico, prevención del burnout y adopción cultural de la IA en equipos híbridos y remotos.',
-                psychProfile: {
-                    summary: 'Altísima inteligencia emocional, escucha activa, lectura fina de dinámicas grupales y capacidad de mediación.',
-                    traits: ['Empatía organizacional', 'Comunicación asertiva', 'Estabilidad emocional', 'Negociación'],
-                    weights: { analitico: 58, empatia: 98, resiliencia: 85, creatividad: 80, rigor: 65, liderazgo: 88 }
-                },
-                recommendedDegree: 'Psicología (UBA/UADE/USAL) + Posgrado en RR.HH. / People Analytics',
-                topCerts: ['SHRM-SCP', 'Diplomatura en People Analytics (ITBA/Di Tella)']
+                recommendedDegree: 'Lic. en Informática / Ing. en Sistemas / Ciberseguridad (UBA, UTN, ITBA)',
+                topCerts: ['CISSP / CISM', 'AWS Security Specialty']
             }
         ];
 
-        // 2. CARRERAS MÁS SOLICITADAS EN ARGENTINA
+        // 2. CARRERAS UNIVERSITARIAS MÁS SOLICITADAS
         const TOP_DEGREES = [
             {
-                name: 'Ciencias de la Computación / Ingeniería Informática e IA',
-                demandLevel: 'Crítica (Pleno Empleo)',
-                roiTime: '1 a 2 años (inserción temprana)',
-                why: 'Es la carrera con mayor salida laboral tanto en empresas argentinas como exportando servicios en dólares desde etapas tempranas de estudio.',
-                keySkills: 'Algoritmos, IA/Machine Learning, Arquitectura Cloud, Ingeniería de Software'
+                name: 'Ciencias de la Computación / Ing. en Sistemas',
+                demandLevel: 'Demanda Crítica',
+                roiTime: '1 - 2 años (inserción temprana)',
+                why: 'Base de la economía del conocimiento, IA, software y exportación de talento en dólares desde Argentina.',
+                keySkills: 'Algoritmos, IA/ML, Arquitectura Cloud, Ingeniería de Software, Inglés técnico'
             },
             {
-                name: 'Ingeniería Industrial / Lic. en Negocios Digitales y Analítica',
-                demandLevel: 'Muy Alta y Versátil',
-                roiTime: '2 a 3 años',
-                why: 'Brinda visión integral para liderar operaciones en energía, fintech, consumo masivo o consultoría estratégica.',
-                keySkills: 'Optimización de Procesos, Finanzas, Ciencia de Datos de Negocio, Product Management'
+                name: 'Ingeniería Industrial / Petróleo / Energía / Química',
+                demandLevel: 'Alta Demanda AR',
+                roiTime: '2 - 3 años',
+                why: 'Motor de Vaca Muerta, litio, energía, manufactura avanzada y gestión de operaciones complejas.',
+                keySkills: 'Optimización de procesos, Gestión de proyectos, Finanzas operativas, Liderazgo'
             },
             {
-                name: 'Ingeniería en Petróleo / Energía y Biotecnología',
-                demandLevel: 'Estratégica en Argentina',
-                roiTime: '2.5 a 3.5 años',
-                why: 'Alineadas con los motores reales de divisas del país: Vaca Muerta, minería/litio, agroindustria 4.0 y medicina de precisión.',
-                keySkills: 'Gestión Energética, Bioinformática, Sustentabilidad, I+D Aplicado'
+                name: 'Economía / Finanzas / Analítica de Negocios',
+                demandLevel: 'Alta Demanda',
+                roiTime: '2 - 3 años',
+                why: 'Clave en banca, fintech, mercado de capitales, consultoría estratégica y toma de decisiones basada en datos.',
+                keySkills: 'Estadística y datos, Modelado financiero, Estrategia, Comunicación ejecutiva'
             }
         ];
 
-        // 3. MATRIZ UNIVERSITARIA (ARGENTINA PRIORITARIA + REFERENTES EXTERIOR)
+        // 3. MATRIZ UNIVERSITARIA (ARGENTINA FEDERAL COMPLETA + REFERENTES EXTERIOR)
         const UNIVERSITIES_DATA = [
             {
                 id: 'uba',
@@ -921,6 +785,83 @@
                 diplomaWeight: 'Top QS Iberoamérica. Avalada por CONEAU; altísimo prestigio para posgrados en EE.UU. y Europa.'
             },
             {
+                id: 'utn',
+                name: 'Universidad Tecnológica Nacional (UTN)',
+                category: 'ar-publica',
+                typeLabel: 'Pública Argentina • Federal (30 Regionales)',
+                stars: 'Ing. en Sistemas de Información, Ing. Electrónica, Ing. Química, Ing. Industrial, Ing. Mecánica',
+                cost: 'Gratuita (Costo $0 matrícula) — Horarios compatibles con el trabajo',
+                networking: 'Muy fuerte en la industria nacional, pymes tecnológicas y desarrollo de software en todo el país.',
+                content: 'Enfoque técnico-profesional práctico; permite trabajar mientras se cursa.',
+                diplomaWeight: 'CONEAU. Título profesional habilitante con gran reconocimiento en toda Latinoamérica.'
+            },
+            {
+                id: 'unc',
+                name: 'Universidad Nacional de Córdoba (UNC)',
+                category: 'ar-publica',
+                typeLabel: 'Pública Argentina • Córdoba',
+                stars: 'Ciencias de la Computación (FAMAF), Ing. Electrónica, Ing. Biomédica, Ciencias Económicas',
+                cost: 'Gratuita (Costo $0 matrícula) — Menor costo de vida que CABA',
+                networking: 'Muy Alto. Eje del polo tecnológico de Córdoba (Globant, Mercado Libre, Santex, INVAP).',
+                content: 'Excelencia académica histórica e investigación científica de primer nivel (FAMAF).',
+                diplomaWeight: 'CONEAU. Gran prestigio internacional en computación, matemática aplicada e ingeniería.'
+            },
+            {
+                id: 'unq',
+                name: 'Universidad Nacional de Quilmes (UNQ)',
+                category: 'ar-publica',
+                typeLabel: 'Pública Argentina • Zona Sur GBA',
+                stars: 'Lic. en Informática, Lic. en Biotecnología, Bioinformática, Ing. en Automatización y Control',
+                cost: 'Gratuita (Costo $0 matrícula) — Modalidad presencial y campus virtual pionero',
+                networking: 'Fuerte vinculación con parques industriales del sur del GBA, laboratorios farmacéuticos y empresas tech.',
+                content: 'Planes modernos con fuerte orientación práctica y liderazgo histórico en educación virtual.',
+                diplomaWeight: 'CONEAU. Muy valorada en biotecnología, bioinformática y desarrollo de software.'
+            },
+            {
+                id: 'unsa',
+                name: 'Universidad Nacional de Salta (UNSa)',
+                category: 'ar-publica',
+                typeLabel: 'Pública Argentina • Salta (NOA)',
+                stars: 'Lic. en Análisis de Sistemas, Ing. Química, Geología, Ing. Industrial, Energías Renovables',
+                cost: 'Gratuita (Costo $0 matrícula) — Costo de vida accesible en el NOA',
+                networking: 'Conexión directa con el boom de la minería, el litio, proyectos solares y agroindustria del Norte.',
+                content: 'Fuerte orientación regional en recursos naturales, energía y sistemas.',
+                diplomaWeight: 'CONEAU. Título clave para insertarse en minería del litio y proyectos energéticos del NOA.'
+            },
+            {
+                id: 'unlp',
+                name: 'Universidad Nacional de La Plata (UNLP)',
+                category: 'ar-publica',
+                typeLabel: 'Pública Argentina • La Plata (PBA)',
+                stars: 'Lic. en Informática, Ing. en Computación, Ing. Aeroespacial, Biotecnología y Biología Molecular',
+                cost: 'Gratuita (Costo $0 matrícula) — Ciudad universitaria con bajo costo de traslado',
+                networking: 'Alto. Ecosistema científico (CONICET), aeroespacial y empresas de software en La Plata y CABA.',
+                content: 'Sólida base científica, experimental y de desarrollo tecnológico.',
+                diplomaWeight: 'Top 3 Argentina (QS). Avalada por CONEAU con altísimo reconocimiento científico global.'
+            },
+            {
+                id: 'unl-unr',
+                name: 'Univ. Nacional del Litoral (UNL) / Univ. Nacional de Rosario (UNR)',
+                category: 'ar-publica',
+                typeLabel: 'Públicas Argentina • Santa Fe / Rosario',
+                stars: 'Bioquímica y Biotecnología (UNL), Ciencias de la Computación (UNR), Ing. Industrial, AgroTech',
+                cost: 'Gratuita (Costo $0 matrícula)',
+                networking: 'Corazón del polo agroexportador, bioindustrial y fintech/tech de Santa Fe y Rosario.',
+                content: 'Fuerte articulación con aceleradoras de startups científicas (ej. SF500) e industria.',
+                diplomaWeight: 'CONEAU. Referentes nacionales en biotecnología, agronegocios y ciencias exactas.'
+            },
+            {
+                id: 'uncuyo-uns',
+                name: 'Univ. Nacional de Cuyo (UNCuyo) / Univ. Nacional del Sur (UNS)',
+                category: 'ar-publica',
+                typeLabel: 'Públicas Argentina • Mendoza / Bahía Blanca',
+                stars: 'Ing. en Petróleo (UNCuyo), Ing. Química (UNS - PLAPIQUI), Ing. en Sistemas, Logística',
+                cost: 'Gratuita (Costo $0 matrícula)',
+                networking: 'Inserción directa en el polo petroquímico de Bahía Blanca, Vaca Muerta, minería y agroindustria.',
+                content: 'Alta exigencia técnica y laboratorios de procesos industriales de referencia nacional.',
+                diplomaWeight: 'CONEAU. Excelente reputación en industrias de procesos, petróleo, gas y petroquímica.'
+            },
+            {
                 id: 'itba',
                 name: 'Instituto Tecnológico de Buenos Aires (ITBA)',
                 category: 'ar-privada',
@@ -932,15 +873,37 @@
                 diplomaWeight: 'CONEAU + Dobles titulaciones con universidades de Europa y EE.UU. Muy valorado por multinacionales.'
             },
             {
-                id: 'utn',
-                name: 'Universidad Tecnológica Nacional (UTN)',
-                category: 'ar-publica',
-                typeLabel: 'Pública Argentina • Federal',
-                stars: 'Ing. en Sistemas de Información, Ing. Electrónica, Ing. Química, Ing. Mecánica',
-                cost: 'Gratuita (Costo $0 matrícula) — Horarios compatibles con el trabajo',
-                networking: 'Muy fuerte en la industria nacional, pymes tecnológicas y desarrollo de software en todo el país.',
-                content: 'Enfoque técnico-profesional práctico; permite trabajar mientras se cursa.',
-                diplomaWeight: 'CONEAU. Título profesional habilitante con gran reconocimiento en toda Latinoamérica.'
+                id: 'ucema',
+                name: 'Universidad del CEMA (UCEMA)',
+                category: 'ar-privada',
+                typeLabel: 'Privada Argentina • CABA',
+                stars: 'Economía, Finanzas, Negocios Digitales, Ingeniería en Informática, Analítica de Negocios',
+                cost: 'Medio-Alto (Arancel privado; becas académicas y convenios corporativos)',
+                networking: 'Muy Alto en mercado de capitales, bancos, fintech, fondos de inversión y consultoría financiera.',
+                content: 'Enfoque cuantitativo rigoroso en economía, finanzas modernas y tecnología aplicada.',
+                diplomaWeight: 'CONEAU. Referente en finanzas y economía; alianzas con CFA Institute y universidades de EE.UU.'
+            },
+            {
+                id: 'uade',
+                name: 'Universidad Argentina de la Empresa (UADE)',
+                category: 'ar-privada',
+                typeLabel: 'Privada Argentina • CABA / Pinamar',
+                stars: 'Ing. en Informática, Lic. en Gestión de Tecnología (Sistemas), Finanzas, Diseño UX/UI, Negocios',
+                cost: 'Medio (Arancel competitivo; horarios flexibles mañana/noche para trabajar)',
+                networking: 'Amplia bolsa de empleo corporativa con empresas grandes y medianas de Argentina.',
+                content: 'Enfoque 100% práctico, orientado al mundo empresarial y con modernos laboratorios.',
+                diplomaWeight: 'CONEAU + Acreditaciones internacionales de negocios (ACBSP). Muy rápida inserción laboral.'
+            },
+            {
+                id: 'kennedy',
+                name: 'Universidad Argentina John F. Kennedy',
+                category: 'ar-privada',
+                typeLabel: 'Privada Argentina • CABA / Modalidad Virtual',
+                stars: 'Lic. en Sistemas, Psicología, Contador Público, Administración, Abogacía',
+                cost: 'Bajo-Medio (Arancel accesible dentro del sector privado; fuerte oferta virtual)',
+                networking: 'Red amplia de profesionales activos que estudian y trabajan simultáneamente en todo el país.',
+                content: 'Flexibilidad horaria y cursada a distancia ideal para adultos que trabajan o viven en el interior.',
+                diplomaWeight: 'CONEAU. Título oficial nacional con gran accesibilidad para combinar estudio y empleo.'
             },
             {
                 id: 'utdt-udesa',
@@ -954,15 +917,26 @@
                 diplomaWeight: 'CONEAU + Convenios de intercambio global. Altísima inserción en MBAs internacionales.'
             },
             {
-                id: 'unc-unl',
-                name: 'Universidad Nacional de Córdoba (UNC) / UNL / UNLP',
-                category: 'ar-publica',
-                typeLabel: 'Públicas Argentina • Interior',
-                stars: 'Ciencias de la Computación (FAMAF-UNC), Biotecnología (UNL), Ingenierías (UNLP)',
-                cost: 'Gratuita (Costo $0 matrícula) — Menor costo de vida que CABA',
-                networking: 'Polos tecnológicos y científicos muy activos en Córdoba, Santa Fe y La Plata.',
-                content: 'Excelencia académica e investigación científica de primer nivel.',
-                diplomaWeight: 'CONEAU. Reconocimiento internacional en investigación, software y biotecnología.'
+                id: 'austral-uca',
+                name: 'Universidad Austral / Universidad Católica Argentina (UCA)',
+                category: 'ar-privada',
+                typeLabel: 'Privadas Argentina • Pilar / CABA / Rosario',
+                stars: 'Ing. Informática, Ing. Industrial, Ciencia de Datos, Agronegocios, Economía, Medicina',
+                cost: 'Alto (Aranceles privados; becas de excelencia académica)',
+                networking: 'Muy fuerte en alta dirección (IAE Business School), agroindustria, salud y multinacionales.',
+                content: 'Formación integral con fuerte énfasis en gestión, ética profesional y vinculación empresarial.',
+                diplomaWeight: 'CONEAU + Triple Corona en escuelas de negocios (IAE). Gran peso en América Latina.'
+            },
+            {
+                id: 'siglo21-up',
+                name: 'Universidad Siglo 21 / Universidad de Palermo (UP)',
+                category: 'ar-privada',
+                typeLabel: 'Privadas Argentina • Federal / Online / CABA',
+                stars: 'Lic. en Informática, Inteligencia Artificial y Robótica (Siglo 21), Diseño, Negocios (UP)',
+                cost: 'Medio (Aranceles escalonados; modalidad presencial y 100% online federal)',
+                networking: 'Siglo 21 lidera alcance federal con centros en todas las provincias; UP destaca en diseño y tech en CABA.',
+                content: 'Incorporación temprana de carreras nuevas (IA, Robótica, Diseño Digital) y cursada flexible.',
+                diplomaWeight: 'CONEAU + Reconocimiento QS en Diseño y Negocios (UP). Ideal para estudiar a distancia desde cualquier provincia.'
             },
             {
                 id: 'upm-madrid',
@@ -1345,7 +1319,11 @@
         }
 
         function initMarketChart(sectorFilter) {
-            const ctx = document.getElementById('marketChart').getContext('2d');
+            const canvas = document.getElementById('marketChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
             const filtered = sectorFilter === 'all' 
                 ? ROLES_DATA 
                 : ROLES_DATA.filter(r => r.sector === sectorFilter);
@@ -1684,20 +1662,39 @@
         }
 
         function filterUniversities(cat) {
-            document.querySelectorAll('.uni-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white');
-                btn.classList.add('text-slate-400');
-            });
-            document.getElementById('uni-btn-' + cat).classList.add('bg-indigo-600', 'text-white');
-            document.getElementById('uni-btn-' + cat).classList.remove('text-slate-400');
-            renderUniversitiesTable(cat);
+            if (cat) {
+                document.querySelectorAll('.uni-filter-btn').forEach(btn => {
+                    btn.classList.remove('bg-indigo-600', 'text-white');
+                    btn.classList.add('text-slate-400');
+                });
+                const targetBtn = document.getElementById('uni-btn-' + cat);
+                if (targetBtn) {
+                    targetBtn.classList.add('bg-indigo-600', 'text-white');
+                    targetBtn.classList.remove('text-slate-400');
+                }
+            }
+            const activeBtn = document.querySelector('.uni-filter-btn.bg-indigo-600');
+            const activeCat = activeBtn ? activeBtn.id.replace('uni-btn-', '') : 'all';
+            const query = (document.getElementById('uniSearchInput')?.value || '').toLowerCase().trim();
+            renderUniversitiesTable(activeCat, query);
         }
 
-        function renderUniversitiesTable(cat) {
+        function renderUniversitiesTable(cat, searchQuery = '') {
             const tbody = document.getElementById('universitiesTableBody');
-            const filtered = cat === 'all' 
-                ? UNIVERSITIES_DATA 
-                : UNIVERSITIES_DATA.filter(u => u.category === cat);
+            const filtered = UNIVERSITIES_DATA.filter(u => {
+                const matchesCat = cat === 'all' || u.category === cat;
+                const matchesQuery = !searchQuery ||
+                    u.name.toLowerCase().includes(searchQuery) ||
+                    u.typeLabel.toLowerCase().includes(searchQuery) ||
+                    u.stars.toLowerCase().includes(searchQuery) ||
+                    u.diplomaWeight.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No se encontraron universidades con ese filtro. Probá con otro término o seleccioná "Todas".</td></tr>`;
+                return;
+            }
 
             tbody.innerHTML = filtered.map(u => {
                 const isChecked = selectedUnisToCompare.includes(u.id);
@@ -1735,7 +1732,17 @@
             }
             const activeCatBtn = document.querySelector('.uni-filter-btn.bg-indigo-600');
             const currentCat = activeCatBtn ? activeCatBtn.id.replace('uni-btn-', '') : 'all';
-            renderUniversitiesTable(currentCat);
+            const currentQuery = (document.getElementById('uniSearchInput')?.value || '').toLowerCase().trim();
+            renderUniversitiesTable(currentCat, currentQuery);
+            renderUniComparisonCards();
+        }
+
+        function clearUniComparison() {
+            selectedUnisToCompare = [];
+            const activeCatBtn = document.querySelector('.uni-filter-btn.bg-indigo-600');
+            const currentCat = activeCatBtn ? activeCatBtn.id.replace('uni-btn-', '') : 'all';
+            const currentQuery = (document.getElementById('uniSearchInput')?.value || '').toLowerCase().trim();
+            renderUniversitiesTable(currentCat, currentQuery);
             renderUniComparisonCards();
         }
 
@@ -1930,7 +1937,8 @@
 
             let delay = 1000;
             let success = false;
-            for (let attempt = 0; attempt < 4; attempt++) {
+            let lastErrorDetail = '';
+            for (let attempt = 0; attempt < 3; attempt++) {
                 try {
                     const response = await fetch(apiUrl, {
                         method: 'POST',
@@ -1938,7 +1946,12 @@
                         body: JSON.stringify(payload)
                     });
 
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    if (!response.ok) {
+                        const errBody = await response.json().catch(() => ({}));
+                        lastErrorDetail = errBody?.error?.message || ('HTTP ' + response.status);
+                        if (response.status === 400 || response.status === 403) break; // Error de API Key inválida/faltante, no reintentar
+                        throw new Error(lastErrorDetail);
+                    }
 
                     const result = await response.json();
                     const candidate = result.candidates?.[0];
@@ -1959,7 +1972,8 @@
                         break;
                     }
                 } catch (err) {
-                    if (attempt < 3) {
+                    lastErrorDetail = err.message;
+                    if (attempt < 2) {
                         await new Promise(res => setTimeout(res, delay));
                         delay *= 2;
                     }
@@ -1967,12 +1981,18 @@
             }
 
             if (!success) {
-                responseText.textContent = 'No se pudo conectar con el servicio de análisis en vivo en este momento. Podés explorar el Simulador de Perfil y la Matriz de Universidades Argentinas en las pestañas principales.';
+                if (!apiKey) {
+                    responseText.innerHTML = `⚠️ <strong>Falta configurar tu API Key gratuita de Gemini</strong> para usar la IA fuera de este entorno.<br><br>
+                    1. Conseguí tu clave gratis en <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-indigo-400 underline">Google AI Studio</a>.<br>
+                    2. Hacé clic en <button onclick="toggleAIModal(); openApiKeyModal();" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold">🔑 Configurar API Key</button> y pegala ahí.`;
+                } else {
+                    responseText.textContent = `No se pudo conectar con Gemini (${lastErrorDetail || 'error de red'}). Verificá que tu API Key sea válida o intentá nuevamente.`;
+                }
             }
 
             submitBtn.disabled = false;
             submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            statusMsg.textContent = 'Análisis completado';
+            statusMsg.textContent = success ? 'Análisis completado' : 'Requiere configurar API Key';
         }
 
         function copyAIResponse() {
