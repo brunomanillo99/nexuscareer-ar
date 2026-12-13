@@ -1149,7 +1149,12 @@
             syncText.textContent = 'Actualizando tendencias AR en vivo...';
 
             const apiKey = getActiveApiKey();
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            if (!apiKey) {
+                syncIcon.classList.remove('animate-spin');
+                syncText.textContent = 'Base actualizada (Modo Local)';
+                return;
+            }
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
             const prompt = `Analizá las tendencias actuales del mercado laboral en Argentina (Economía del Conocimiento, IA, Energía/Vaca Muerta/Litio, Fintech, AgroTech, salarios tech/profesionales y demanda de empresas).
             Devolvé ÚNICAMENTE un objeto JSON válido (sin markdown ni texto extra) con esta estructura exacta:
@@ -1166,12 +1171,11 @@
             }`;
 
             const payload = {
-                contents: [{ parts: [{ text: prompt }] }],
-                tools: [{ "google_search": {} }]
+                contents: [{ parts: [{ text: prompt }] }]
             };
 
             let delay = 1000;
-            for (let attempt = 0; attempt < 3; attempt++) {
+            for (let attempt = 0; attempt < 2; attempt++) {
                 try {
                     const response = await fetch(apiUrl, {
                         method: 'POST',
@@ -1192,14 +1196,14 @@
                         return;
                     }
                 } catch (err) {
-                    if (attempt < 2) {
+                    if (attempt < 1) {
                         await new Promise(res => setTimeout(res, delay));
                         delay *= 2;
                     }
                 }
             }
 
-            // Fallback silencioso si no hay red
+            // Fallback silencioso si no hay red o cuota
             syncIcon.classList.remove('animate-spin');
             syncText.textContent = 'Base actualizada (Modo Local)';
         }
@@ -1927,18 +1931,26 @@
             sourcesEl.innerHTML = '';
 
             const apiKey = getActiveApiKey();
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const fallbackModels = [
+                { model: 'gemini-2.5-flash', useSearch: true },
+                { model: 'gemini-2.5-flash', useSearch: false },
+                { model: 'gemini-2.0-flash', useSearch: false }
+            ];
 
-            const payload = {
-                contents: [{ parts: [{ text: promptInput }] }],
-                tools: [{ "google_search": {} }],
-                systemInstruction: { parts: [{ text: systemPrompt }] }
-            };
-
-            let delay = 1000;
             let success = false;
             let lastErrorDetail = '';
-            for (let attempt = 0; attempt < 3; attempt++) {
+
+            for (const cfg of fallbackModels) {
+                if (!apiKey) break;
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: promptInput }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+                if (cfg.useSearch) {
+                    payload.tools = [{ "google_search": {} }];
+                }
+
                 try {
                     const response = await fetch(apiUrl, {
                         method: 'POST',
@@ -1949,7 +1961,10 @@
                     if (!response.ok) {
                         const errBody = await response.json().catch(() => ({}));
                         lastErrorDetail = errBody?.error?.message || ('HTTP ' + response.status);
-                        if (response.status === 400 || response.status === 403) break; // Error de API Key inválida/faltante, no reintentar
+                        // Si es 429 (cuota de búsqueda o modelo) o 404, probar el siguiente fallback automáticamente
+                        if (response.status === 429 || response.status === 404 || response.status === 400) {
+                            continue;
+                        }
                         throw new Error(lastErrorDetail);
                     }
 
@@ -1973,10 +1988,6 @@
                     }
                 } catch (err) {
                     lastErrorDetail = err.message;
-                    if (attempt < 2) {
-                        await new Promise(res => setTimeout(res, delay));
-                        delay *= 2;
-                    }
                 }
             }
 
@@ -1986,13 +1997,13 @@
                     1. Conseguí tu clave gratis en <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-indigo-400 underline">Google AI Studio</a>.<br>
                     2. Hacé clic en <button onclick="toggleAIModal(); openApiKeyModal();" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold">🔑 Configurar API Key</button> y pegala ahí.`;
                 } else {
-                    responseText.textContent = `No se pudo conectar con Gemini (${lastErrorDetail || 'error de red'}). Verificá que tu API Key sea válida o intentá nuevamente.`;
+                    responseText.textContent = `No se pudo conectar con Gemini (${lastErrorDetail || 'error de cuota'}). Si acabás de crear la clave, esperá 1 minuto o verificá en Google AI Studio que el proyecto tenga habilitada la API gratuita.`;
                 }
             }
 
             submitBtn.disabled = false;
             submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            statusMsg.textContent = success ? 'Análisis completado' : 'Requiere configurar API Key';
+            statusMsg.textContent = success ? 'Análisis completado' : 'Error de conexión/cuota';
         }
 
         function copyAIResponse() {
